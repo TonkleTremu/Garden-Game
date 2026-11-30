@@ -448,6 +448,8 @@
                             {
                                 collection_box_bought = 1;
                             }
+                            SaveData();
+                            LoadStorageGrid(active_category);
                             document.getElementById(item.item + "-count").textContent = item.quantity;
                             recent_things.push("Caught " + current_fish.quantity + "x " + item.item + ".")
                         }
@@ -758,6 +760,8 @@
                                     if(actual_plants.includes(plant.type))
                                     {
                                         item.quantity--;
+                                        SaveData();
+                                        LoadStorageGrid(active_category);
                                         document.getElementById(item.item + "-count").textContent = item.quantity;
                                         plant.born = 0;
                                         fertilised_plant = true;
@@ -1254,6 +1258,8 @@
                                 {
                                     items_received += ", " + achievement.reward_amounts[i] + "x " + achievement.rewards[i];
                                 }
+                                SaveData();
+                                LoadStorageGrid(active_category);
                                 document.getElementById(item.item + "-count").textContent = item.quantity;
                             }
                         });
