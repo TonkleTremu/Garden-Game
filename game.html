@@ -966,6 +966,8 @@
                             }
                             gems -= parseInt(price * shop_price_scalar);
                             item.quantity += shop_price_scalar;
+                            SaveData();
+                            LoadStorageGrid(active_category);
                             document.getElementById(item.item + "-count").textContent = item.quantity;
                             ChangeShop(1);
                             recent_things.push("Bought " + shop_price_scalar + "x " + item.item + " for " + price*shop_price_scalar + " gems.")
